@@ -56,7 +56,7 @@ describe("assembleConfig", () => {
 		const result = run({}, { proxies: [{ name: "🇺🇸美国洛杉矶08-0.1倍" }] });
 		assert.deepEqual(result["proxy-groups"]?.[0], {
 			name: "Antigravity CLI",
-			icon: "https://antigravity.google/assets/image/antigravity-logo.png",
+			icon: "https://cdn.jsdelivr.net/gh/PIZZAxBOY/override-rules@sparkle-overrides/icons/Antigravity.png",
 			type: "select",
 			"include-all-proxies": true,
 			filter: "🇺🇸|美国",
