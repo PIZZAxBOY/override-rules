@@ -613,7 +613,7 @@ https://github.com/powerfullz/override-rules
         landing: `${QURE2}/Airport.png`,
         staticResources: `${QURE2}/Cloudflare.png`,
         aiService: `${QURE2}/ChatGPT.png`,
-        antigravityCli: "https://antigravity.google/assets/image/antigravity-logo.png",
+        antigravityCli: `${CDN_URL}/gh/PIZZAxBOY/override-rules@sparkle-overrides/icons/Antigravity.png`,
         crypto: `${QURE2}/Cryptocurrency_1.png`,
         finance: `${SELF}/Nasdaq.png`,
         apple: `${QURE2}/Apple_2.png`,
