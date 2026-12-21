@@ -26,6 +26,7 @@ export const ICONS = {
 	landing: `${QURE}/Airport.png`,
 	staticResources: `${QURE}/Cloudflare.png`,
 	aiService: `${QURE}/ChatGPT.png`,
+	antigravityCli: "https://antigravity.google/assets/image/antigravity-logo.png",
 	crypto: `${QURE}/Cryptocurrency_1.png`,
 	finance: `${SELF}/Nasdaq.png`,
 	apple: `${QURE}/Apple_2.png`,

@@ -39,7 +39,7 @@ const CONFIG: ClashConfig = {
 };
 
 describe("assembleConfig", () => {
-	it("追加 GLOBAL 组并以其前置组为候选", () => {
+	it("追加 GLOBAL 组并保留应用本地覆写前的候选", () => {
 		const result = run({}, CONFIG);
 		const groups = result["proxy-groups"] ?? [];
 		const global = groups.at(-1);
@@ -48,8 +48,42 @@ describe("assembleConfig", () => {
 		assert.equal(global?.["include-all"], true);
 		assert.deepEqual(
 			global?.proxies,
-			groups.slice(0, -1).map((item) => item.name)
+			groups.slice(1, -1).map((item) => item.name)
 		);
+	});
+
+	it("保留两份 YAML 的前置规则顺序和指定美国节点", () => {
+		const result = run({}, { proxies: [{ name: "🇺🇸美国洛杉矶08-0.1倍" }] });
+		assert.deepEqual(result["proxy-groups"]?.[0], {
+			name: "Antigravity CLI",
+			icon: "https://antigravity.google/assets/image/antigravity-logo.png",
+			type: "select",
+			"include-all-proxies": true,
+			filter: "🇺🇸|美国",
+		});
+		assert.deepEqual(result.rules?.slice(0, 8), [
+			String.raw`PROCESS-NAME-REGEX,^(agy|antigravity)(\.[0-9]+\.old)?$,Antigravity CLI`,
+			"DOMAIN-SUFFIX,developer.dhl.com,🇺🇸美国洛杉矶08-0.1倍",
+			"AND,((NETWORK,tcp),(DST-PORT,7844),(DOMAIN-SUFFIX,argotunnel.com)),DIRECT",
+			"AND,((NETWORK,tcp),(DST-PORT,7844),(IP-CIDR,198.41.192.0/24,no-resolve)),DIRECT",
+			"AND,((NETWORK,tcp),(DST-PORT,7844),(IP-CIDR,198.41.200.0/24,no-resolve)),DIRECT",
+			"DOMAIN-SUFFIX,factory.ai,DIRECT",
+			"DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
+			"DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
+		]);
+		assert.equal(result.rules?.[8], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");
+	});
+
+	it("指定节点不存在时优先使用已生成的美国节点组", () => {
+		const result = run({}, CONFIG);
+		assert.equal(result.rules?.[1], "DOMAIN-SUFFIX,developer.dhl.com,美国节点");
+	});
+
+	it("美国地区组不存在时 DHL 使用选择代理，进程组保留原筛选条件", () => {
+		const result = run({}, { proxies: [{ name: "香港01" }] });
+		assert.equal(result.rules?.[1], "DOMAIN-SUFFIX,developer.dhl.com,选择代理");
+		assert.equal(group(result, PROXY_GROUPS.ANTIGRAVITY_CLI)?.filter, "🇺🇸|美国");
+		assert.equal(group(result, PROXY_GROUPS.ANTIGRAVITY_CLI)?.["include-all-proxies"], true);
 	});
 
 	it("保留上游 proxies 与 hosts", () => {

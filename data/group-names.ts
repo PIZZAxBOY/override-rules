@@ -16,6 +16,7 @@ export const PROXY_GROUPS = {
 	FRONT_PROXY: "前置代理",
 	STATIC_RESOURCES: "静态资源",
 	AI_SERVICE: "AI服务",
+	ANTIGRAVITY_CLI: "Antigravity CLI",
 	CRYPTO: "加密货币",
 	FINANCE: "金融服务",
 	APPLE: "苹果服务",

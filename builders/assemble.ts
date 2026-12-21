@@ -9,6 +9,7 @@ import { buildDns } from "./dns";
 import { buildFullConfig } from "./full-config";
 import { geoxUrl } from "./geox";
 import { buildRules } from "./rules";
+import { buildSparkleOverrides } from "./sparkle-overrides";
 import { snifferConfig } from "./sniffer";
 import { buildTunConfig } from "./tun";
 import type { AdblockSource, FeatureFlags } from "../types/args";
@@ -60,21 +61,23 @@ export function assembleConfig(
 		3: adblockAlternatives[3],
 	};
 	const adblockProvider = providersBySource[flags.adblockSource];
+	const overrides = buildSparkleOverrides(nodes.allNodes, proxyGroups);
+	const baseRules = buildRules({
+		quicEnabled: flags.quicEnabled,
+		hasTailscale: nodes.hasTailscale,
+		adblockSource: flags.adblockSource,
+	});
 
 	return {
 		proxies: buildProxies(nodes.allNodes, flags.forceUDP),
 		...(config.hosts !== undefined && { hosts: config.hosts }),
 		...(flags.fullConfig && buildFullConfig(flags)),
-		"proxy-groups": appendGlobalGroup(proxyGroups),
+		"proxy-groups": [overrides.group, ...appendGlobalGroup(proxyGroups)],
 		"rule-providers": {
 			...baseRuleSets,
 			...(adblockProvider && { ADBlock: adblockProvider, AdditionalFilter }),
 		},
-		rules: buildRules({
-			quicEnabled: flags.quicEnabled,
-			hasTailscale: nodes.hasTailscale,
-			adblockSource: flags.adblockSource,
-		}),
+		rules: [...overrides.rules, ...baseRules.filter((rule) => !overrides.rules.includes(rule))],
 		sniffer: snifferConfig,
 		dns: buildDns({
 			fakeIPEnabled: flags.fakeIPEnabled,
