@@ -1182,7 +1182,8 @@ https://github.com/powerfullz/override-rules
       "AND,((NETWORK,tcp),(DST-PORT,7844),(IP-CIDR,198.41.200.0/24,no-resolve)),DIRECT",
       "DOMAIN-SUFFIX,factory.ai,DIRECT",
       "DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
-      "DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT"
+      "DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
+      "PROCESS-NAME,com.oplus.nas,REJECT"
     ];
     return { group: antigravity, rules };
   }
