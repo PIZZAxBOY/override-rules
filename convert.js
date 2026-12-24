@@ -1168,7 +1168,11 @@ https://github.com/powerfullz/override-rules
     const usGroup = countryGroupName(COUNTRY_KEYS.unitedStates);
     const fallback = groups.some(({ name }) => name === usGroup) ? usGroup : PROXY_GROUPS.SELECT;
     const dhlTarget = nodes.some(({ name }) => name === DHL_NODE) ? DHL_NODE : fallback;
-    const tailscaleFallbackRules = hasTailscale ? [] : ["IP-CIDR,100.64.0.0/10,DIRECT,no-resolve", "IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve"];
+    const tailscaleFallbackRules = hasTailscale ? [] : [
+      "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
+      "IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve",
+      "DOMAIN-SUFFIX,ts.net,DIRECT"
+    ];
     const antigravity = {
       name: PROXY_GROUPS.ANTIGRAVITY_CLI,
       icon: ICONS.antigravityCli,
@@ -1187,6 +1191,10 @@ https://github.com/powerfullz/override-rules
       "DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
       "PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
       "PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT",
+      "DOMAIN-SUFFIX,tailscale.com,DIRECT",
+      "DOMAIN-SUFFIX,tailscale.io,DIRECT",
+      "AND,((NETWORK,UDP),(DST-PORT,3478)),DIRECT",
+      "AND,((NETWORK,UDP),(SRC-PORT,41641)),DIRECT",
       ...tailscaleFallbackRules,
       "PROCESS-NAME,com.oplus.nas,REJECT"
     ];
