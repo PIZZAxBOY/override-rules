@@ -70,7 +70,7 @@ describe("assembleConfig", () => {
 			"DOMAIN-SUFFIX,factory.ai,DIRECT",
 			"DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
 			"DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
-			"PROCESS-NAME,qbittorrent,DIRECT",
+			"PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
 			"PROCESS-NAME,com.oplus.nas,REJECT",
 		]);
 		assert.equal(result.rules?.[10], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");

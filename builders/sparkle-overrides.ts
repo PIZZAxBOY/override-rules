@@ -27,7 +27,7 @@ export function buildSparkleOverrides(nodes: ProxyNode[], groups: ProxyGroup[]) 
 		"DOMAIN-SUFFIX,factory.ai,DIRECT",
 		"DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
 		"DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
-		"PROCESS-NAME,qbittorrent,DIRECT",
+		"PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
 		"PROCESS-NAME,com.oplus.nas,REJECT",
 	];
 
