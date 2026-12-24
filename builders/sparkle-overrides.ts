@@ -5,10 +5,17 @@ import type { ProxyGroup, ProxyNode, SelectProxyGroup } from "../types/proxy";
 
 const DHL_NODE = "🇺🇸美国洛杉矶08-0.1倍";
 
-export function buildSparkleOverrides(nodes: ProxyNode[], groups: ProxyGroup[]) {
+export function buildSparkleOverrides(
+	nodes: ProxyNode[],
+	groups: ProxyGroup[],
+	hasTailscale: boolean
+) {
 	const usGroup = countryGroupName(COUNTRY_KEYS.unitedStates);
 	const fallback = groups.some(({ name }) => name === usGroup) ? usGroup : PROXY_GROUPS.SELECT;
 	const dhlTarget = nodes.some(({ name }) => name === DHL_NODE) ? DHL_NODE : fallback;
+	const tailscaleFallbackRules = hasTailscale
+		? []
+		: ["IP-CIDR,100.64.0.0/10,DIRECT,no-resolve", "IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve"];
 	const antigravity: SelectProxyGroup = {
 		name: PROXY_GROUPS.ANTIGRAVITY_CLI,
 		icon: ICONS.antigravityCli,
@@ -28,6 +35,8 @@ export function buildSparkleOverrides(nodes: ProxyNode[], groups: ProxyGroup[]) 
 		"DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
 		"DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
 		"PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
+		"PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT",
+		...tailscaleFallbackRules,
 		"PROCESS-NAME,com.oplus.nas,REJECT",
 	];
 

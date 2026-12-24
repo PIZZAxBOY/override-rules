@@ -61,7 +61,7 @@ export function assembleConfig(
 		3: adblockAlternatives[3],
 	};
 	const adblockProvider = providersBySource[flags.adblockSource];
-	const overrides = buildSparkleOverrides(nodes.allNodes, proxyGroups);
+	const overrides = buildSparkleOverrides(nodes.allNodes, proxyGroups, nodes.hasTailscale);
 	const baseRules = buildRules({
 		quicEnabled: flags.quicEnabled,
 		hasTailscale: nodes.hasTailscale,

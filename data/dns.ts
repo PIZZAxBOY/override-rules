@@ -230,6 +230,7 @@ export const FAKE_IP_FILTER: readonly string[] = [
 	"+.apt-agent.com",
 	"tailscale.com",
 	"*.tailscale.com",
+	"+.ts.net",
 ];
 
 /** 默认 DNS 服务器（已经足够）。 */

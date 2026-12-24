@@ -10,6 +10,7 @@ describe("buildDns", () => {
 		assert.equal(dns["enhanced-mode"], "fake-ip");
 		assert.ok(Array.isArray(dns["fake-ip-filter"]));
 		assert.ok(dns["fake-ip-filter"]?.length);
+		assert.ok(dns["fake-ip-filter"]?.includes("+.ts.net"));
 	});
 
 	it("redir-host 模式不含 fake-ip-filter", () => {
