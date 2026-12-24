@@ -61,7 +61,7 @@ describe("assembleConfig", () => {
 			"include-all-proxies": true,
 			filter: "🇺🇸|美国",
 		});
-		assert.deepEqual(result.rules?.slice(0, 13), [
+		assert.deepEqual(result.rules?.slice(0, 18), [
 			String.raw`PROCESS-NAME-REGEX,^(agy|antigravity)(\.[0-9]+\.old)?$,Antigravity CLI`,
 			"DOMAIN-SUFFIX,developer.dhl.com,🇺🇸美国洛杉矶08-0.1倍",
 			"AND,((NETWORK,tcp),(DST-PORT,7844),(DOMAIN-SUFFIX,argotunnel.com)),DIRECT",
@@ -72,11 +72,16 @@ describe("assembleConfig", () => {
 			"DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
 			"PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
 			"PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT",
+			"DOMAIN-SUFFIX,tailscale.com,DIRECT",
+			"DOMAIN-SUFFIX,tailscale.io,DIRECT",
+			"AND,((NETWORK,UDP),(DST-PORT,3478)),DIRECT",
+			"AND,((NETWORK,UDP),(SRC-PORT,41641)),DIRECT",
 			"IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
 			"IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve",
+			"DOMAIN-SUFFIX,ts.net,DIRECT",
 			"PROCESS-NAME,com.oplus.nas,REJECT",
 		]);
-		assert.equal(result.rules?.[13], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");
+		assert.equal(result.rules?.[18], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");
 	});
 
 	it("有 Tailscale 节点时直连进程但保留网段代理分流", () => {
@@ -84,10 +89,16 @@ describe("assembleConfig", () => {
 		const rules = result.rules ?? [];
 
 		assert.ok(rules.includes("PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT"));
+		assert.ok(rules.includes("DOMAIN-SUFFIX,tailscale.com,DIRECT"));
+		assert.ok(rules.includes("DOMAIN-SUFFIX,tailscale.io,DIRECT"));
+		assert.ok(rules.includes("AND,((NETWORK,UDP),(DST-PORT,3478)),DIRECT"));
+		assert.ok(rules.includes("AND,((NETWORK,UDP),(SRC-PORT,41641)),DIRECT"));
 		assert.ok(!rules.includes("IP-CIDR,100.64.0.0/10,DIRECT,no-resolve"));
 		assert.ok(!rules.includes("IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve"));
+		assert.ok(!rules.includes("DOMAIN-SUFFIX,ts.net,DIRECT"));
 		assert.ok(rules.includes("IP-CIDR,100.64.0.0/10,Tailscale,no-resolve"));
 		assert.ok(rules.includes("IP-CIDR,fd7a:115c:a1e0::/48,Tailscale,no-resolve"));
+		assert.ok(rules.includes("DOMAIN-SUFFIX,ts.net,Tailscale"));
 	});
 
 	it("指定节点不存在时优先使用已生成的美国节点组", () => {
