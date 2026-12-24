@@ -61,7 +61,7 @@ describe("assembleConfig", () => {
 			"include-all-proxies": true,
 			filter: "🇺🇸|美国",
 		});
-		assert.deepEqual(result.rules?.slice(0, 9), [
+		assert.deepEqual(result.rules?.slice(0, 10), [
 			String.raw`PROCESS-NAME-REGEX,^(agy|antigravity)(\.[0-9]+\.old)?$,Antigravity CLI`,
 			"DOMAIN-SUFFIX,developer.dhl.com,🇺🇸美国洛杉矶08-0.1倍",
 			"AND,((NETWORK,tcp),(DST-PORT,7844),(DOMAIN-SUFFIX,argotunnel.com)),DIRECT",
@@ -70,9 +70,10 @@ describe("assembleConfig", () => {
 			"DOMAIN-SUFFIX,factory.ai,DIRECT",
 			"DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
 			"DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
+			"PROCESS-NAME,qbittorrent,DIRECT",
 			"PROCESS-NAME,com.oplus.nas,REJECT",
 		]);
-		assert.equal(result.rules?.[9], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");
+		assert.equal(result.rules?.[10], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");
 	});
 
 	it("指定节点不存在时优先使用已生成的美国节点组", () => {
