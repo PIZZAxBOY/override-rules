@@ -38,7 +38,7 @@
 
 在 Sparkle 的「覆写」页导入 [convert.min.js](https://raw.githubusercontent.com/PIZZAxBOY/override-rules/dist/convert.min.js)，再把它绑定到目标订阅。原脚本与两份独立 YAML 可从该订阅的覆写列表取消勾选。
 
-- 两份 YAML 的八条规则保留原顺序和优先级，并追加 `PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT`、`PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT` 与 `PROCESS-NAME,com.oplus.nas,REJECT`。qBittorrent 及其大小写或后缀变体、Tailscale 进程通过直连避开代理节点；没有 Tailscale 节点时，两个 Tailscale 网段也会直连兜底。Antigravity CLI 的进程规则在最前，专用代理组按原过滤条件选取美国节点。
+- 两份 YAML 的八条规则保留原顺序和优先级，并追加 qBittorrent 与 Tailscale 进程直连、`tailscale.com` / `tailscale.io` 域名直连、UDP 3478 和源端口 41641 直连，以及 `PROCESS-NAME,com.oplus.nas,REJECT`。没有 Tailscale 节点时，两个 Tailscale 网段和 `ts.net` 也会直连兜底。Antigravity CLI 的进程规则在最前，专用代理组按原过滤条件选取美国节点。
 - DHL 优先使用原 YAML 指定的节点，缺失时依次使用已生成的「美国节点」组和「选择代理」。
 - `sparkle-overrides` 分支的提交通过 [专用 Actions 工作流](.github/workflows/sparkle-dist.yaml) 构建 JS 并发布到本 fork 的 `dist`。
 
@@ -129,7 +129,7 @@ https://raw.githubusercontent.com/powerfullz/override-rules/refs/heads/preview/c
 
 Mihomo 内核在近期的更新中支持了 Tailscale 出站，这覆写规则也做出了更新，当检测到订阅中存在`tailscale`类型的节点时，会自动配置相关的代理组、Tun 配置和分流规则，开箱即用，支持 Magic DNS，以下是 Tailscale 节点配置的示例：
 
-「Tailscale」代理组默认带有 `hidden: true`，不会显示在客户端的代理组列表中；Tailscale 节点也不会进入「手动选择」、展平模式下的 `选择代理` / `自动选择` / `故障转移` / 各服务组，以及「前置代理」等常规候选列表，仅通过 `100.64.0.0/10`、`fd7a:115c:a1e0::/48` 和 `ts.net` 的定向分流规则使用。
+「Tailscale」代理组默认带有 `hidden: true`，不会显示在客户端的代理组列表中；Tailscale 节点也不会进入「手动选择」、展平模式下的 `选择代理` / `自动选择` / `故障转移` / 各服务组，以及「前置代理」等常规候选列表，仅通过 `100.64.0.0/10`、`fd7a:115c:a1e0::/48` 和 `ts.net` 的定向分流规则使用。Tailscale 控制域名、UDP 3478 和源端口 41641 始终直连。
 
 ```yaml
 proxies:
