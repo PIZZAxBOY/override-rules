@@ -38,7 +38,7 @@
 
 在 Sparkle 的「覆写」页导入 [convert.min.js](https://raw.githubusercontent.com/PIZZAxBOY/override-rules/dist/convert.min.js)，再把它绑定到目标订阅。原脚本与两份独立 YAML 可从该订阅的覆写列表取消勾选。
 
-- 两份 YAML 的八条规则保留原顺序和优先级，并追加 `PROCESS-NAME,qbittorrent,DIRECT` 与 `PROCESS-NAME,com.oplus.nas,REJECT`。qBittorrent 通过直连避开代理节点，Antigravity CLI 的进程规则在最前，专用代理组按原过滤条件选取美国节点。
+- 两份 YAML 的八条规则保留原顺序和优先级，并追加 `PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT` 与 `PROCESS-NAME,com.oplus.nas,REJECT`。qBittorrent 及其大小写或后缀变体通过直连避开代理节点，Antigravity CLI 的进程规则在最前，专用代理组按原过滤条件选取美国节点。
 - DHL 优先使用原 YAML 指定的节点，缺失时依次使用已生成的「美国节点」组和「选择代理」。
 - `sparkle-overrides` 分支的提交通过 [专用 Actions 工作流](.github/workflows/sparkle-dist.yaml) 构建 JS 并发布到本 fork 的 `dist`。
 
