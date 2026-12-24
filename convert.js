@@ -963,7 +963,8 @@ https://github.com/powerfullz/override-rules
         "speedtest.cros.wr.pvp.net",
         "+.apt-agent.com",
         "tailscale.com",
-        "*.tailscale.com"
+        "*.tailscale.com",
+        "+.ts.net"
       ];
       DEFAULT_NAMESERVERS = [
         "223.5.5.5",
@@ -1163,10 +1164,11 @@ https://github.com/powerfullz/override-rules
   });
 
   // builders/sparkle-overrides.ts
-  function buildSparkleOverrides(nodes, groups) {
+  function buildSparkleOverrides(nodes, groups, hasTailscale) {
     const usGroup = countryGroupName(COUNTRY_KEYS.unitedStates);
     const fallback = groups.some(({ name }) => name === usGroup) ? usGroup : PROXY_GROUPS.SELECT;
     const dhlTarget = nodes.some(({ name }) => name === DHL_NODE) ? DHL_NODE : fallback;
+    const tailscaleFallbackRules = hasTailscale ? [] : ["IP-CIDR,100.64.0.0/10,DIRECT,no-resolve", "IP-CIDR,fd7a:115c:a1e0::/48,DIRECT,no-resolve"];
     const antigravity = {
       name: PROXY_GROUPS.ANTIGRAVITY_CLI,
       icon: ICONS.antigravityCli,
@@ -1184,6 +1186,8 @@ https://github.com/powerfullz/override-rules
       "DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
       "DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
       "PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
+      "PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT",
+      ...tailscaleFallbackRules,
       "PROCESS-NAME,com.oplus.nas,REJECT"
     ];
     return { group: antigravity, rules };
@@ -1288,7 +1292,7 @@ https://github.com/powerfullz/override-rules
       3: adblockAlternatives[3]
     };
     const adblockProvider = providersBySource[flags.adblockSource];
-    const overrides = buildSparkleOverrides(nodes.allNodes, proxyGroups);
+    const overrides = buildSparkleOverrides(nodes.allNodes, proxyGroups, nodes.hasTailscale);
     const baseRules = buildRules({
       quicEnabled: flags.quicEnabled,
       hasTailscale: nodes.hasTailscale,
