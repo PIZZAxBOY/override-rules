@@ -61,7 +61,7 @@ describe("assembleConfig", () => {
 			"include-all-proxies": true,
 			filter: "🇺🇸|美国",
 		});
-		assert.deepEqual(result.rules?.slice(0, 18), [
+		assert.deepEqual(result.rules?.slice(0, 19), [
 			String.raw`PROCESS-NAME-REGEX,^(agy|antigravity)(\.[0-9]+\.old)?$,Antigravity CLI`,
 			"DOMAIN-SUFFIX,developer.dhl.com,🇺🇸美国洛杉矶08-0.1倍",
 			"AND,((NETWORK,tcp),(DST-PORT,7844),(DOMAIN-SUFFIX,argotunnel.com)),DIRECT",
@@ -70,6 +70,7 @@ describe("assembleConfig", () => {
 			"DOMAIN-SUFFIX,factory.ai,DIRECT",
 			"DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
 			"DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
+			"DOMAIN,oms.shipout.com,DIRECT",
 			"PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
 			"PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT",
 			"DOMAIN-SUFFIX,tailscale.com,DIRECT",
@@ -81,7 +82,15 @@ describe("assembleConfig", () => {
 			"DOMAIN-SUFFIX,ts.net,DIRECT",
 			"PROCESS-NAME,com.oplus.nas,REJECT",
 		]);
-		assert.equal(result.rules?.[18], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");
+		assert.equal(result.rules?.[19], "AND,((DST-PORT,443),(NETWORK,UDP)),REJECT");
+	});
+
+	it("Shipout 仅为 OMS 精确域名生成一条直连规则", () => {
+		const rules = run({}, CONFIG).rules ?? [];
+		assert.deepEqual(
+			rules.filter((rule) => rule.includes("shipout.com")),
+			["DOMAIN,oms.shipout.com,DIRECT"]
+		);
 	});
 
 	it("有 Tailscale 节点时直连进程但保留网段代理分流", () => {
