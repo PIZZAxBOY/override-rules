@@ -1189,6 +1189,7 @@ https://github.com/powerfullz/override-rules
       "DOMAIN-SUFFIX,factory.ai,DIRECT",
       "DOMAIN-SUFFIX,sz-jyhc.com,DIRECT",
       "DOMAIN-SUFFIX,new-erp.sz-jyhc.com,DIRECT",
+      "DOMAIN,oms.shipout.com,DIRECT",
       "PROCESS-NAME-REGEX,(?i)qbittorrent,DIRECT",
       "PROCESS-NAME-REGEX,(?i)(tailscale|ipnextension),DIRECT",
       "DOMAIN-SUFFIX,tailscale.com,DIRECT",
