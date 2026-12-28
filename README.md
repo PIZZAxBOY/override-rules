@@ -40,6 +40,7 @@
 
 - 两份 YAML 的八条规则保留原顺序和优先级，并追加 qBittorrent 与 Tailscale 进程直连、`tailscale.com` / `tailscale.io` 域名直连、UDP 3478 和源端口 41641 直连，以及 `PROCESS-NAME,com.oplus.nas,REJECT`。没有 Tailscale 节点时，两个 Tailscale 网段和 `ts.net` 也会直连兜底。Antigravity CLI 的进程规则在最前，专用代理组按原过滤条件选取美国节点。
 - DHL 优先使用原 YAML 指定的节点，缺失时依次使用已生成的「美国节点」组和「选择代理」。
+- 原八条规则之后、基础分流规则之前加入 `DOMAIN,oms.shipout.com,DIRECT`，仅匹配 Shipout OMS。主域名 `shipout.com`、其他子域名及 `oms.shipout.com` 的下级域名仍按原规则分流。
 - `sparkle-overrides` 分支的提交通过 [专用 Actions 工作流](.github/workflows/sparkle-dist.yaml) 构建 JS 并发布到本 fork 的 `dist`。
 
 **Clash Party/Sparkle**
